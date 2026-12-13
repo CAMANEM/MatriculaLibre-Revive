@@ -42,7 +42,7 @@ moxdibut.textContent = "Visita mi otro proyecto Moxdi";
 
 
 var s = document.createElement('script');
-s.src = chrome.extension.getURL('script.js');
+s.src = chrome.runtime.getURL('script.js');
 
 // se quita este script si solo se quiere ejecutar una vez
 // s.onload = function() {
