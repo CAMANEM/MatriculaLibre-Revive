@@ -348,6 +348,35 @@ function hayCupo(informacion, grupo){
 
 var intervaloPrincipal = window.setInterval(suscripcionActiva, 500);
 
+// auto-aceptar dialogo "Curso en otra sede" (equivale a pulsar Sí → ObtieneGrupo)
+var autoSedeEnCurso = false;
+function autoAceptarOtraSede() {
+    var $dlg = $("#dialogOtraSede");
+    if ($dlg.length === 0 || autoSedeEnCurso) {
+        return;
+    }
+    try {
+        if (!$dlg.dialog("isOpen")) {
+            return;
+        }
+    } catch (e) {
+        return;
+    }
+    var $btn = $dlg.parent().find(".ui-dialog-buttonpane button").filter(function () {
+        return $.trim($(this).text()) === "Sí";
+    }).first();
+    if ($btn.length === 0) {
+        return;
+    }
+    autoSedeEnCurso = true;
+    agregarLog("Auto-aceptando matricula en otra sede\n ");
+    $btn.click();
+    setTimeout(function () {
+        autoSedeEnCurso = false;
+    }, 2000);
+}
+var intervaloOtraSede = window.setInterval(autoAceptarOtraSede, 200);
+
 // funcion para mantener la sesion viva
 function heartBeat(){
     // usa una materia suscrita; si no hay, el polling ya no necesita este ping
