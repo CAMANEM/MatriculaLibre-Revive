@@ -228,12 +228,10 @@ function suscripcionActiva(){
             informacion = CargaHorarios(elemento["idMateria"], 1, 2);
             cacheHorarios[elemento["idMateria"]] = informacion;
             console.log("Se cargaron los cupos de " + elemento["idMateria"] + "- Funcion: suscripcionActiva");
-            agregarLog("Se cargaron los cupos de " + elemento["idMateria"] + "- Funcion: suscripcionActiva ");
         }
         if(informacion == null || informacion.Horario == null){
             continue;
         }
-        console.log("Hay cupo?: " + hayCupo(informacion.Horario,elemento));
         if(hayCupo(informacion.Horario,elemento)){
             console.log("Si hubo cupo en la suscripcion: " + elemento["idMateria"]);
             agregarLog("Si hubo cupo en la suscripcion: " + elemento["idMateria"] + "\n ");
@@ -245,10 +243,6 @@ function suscripcionActiva(){
             window.postMessage({"type": "FROM_PAGE","suscripciones": suscripcion},"*");
             console.log("se matriculo la materia: " + elemento["idMateria"]);
             agregarLog("Se matriculo o se intento matricular la materia: " + elemento["idMateria"] + "\n ");
-        }
-        else {
-            console.log("no hubo cupo en la suscripcion: " + elemento["idMateria"] + " , " + elemento["idGrupo"]);
-            agregarLog("no hubo cupo en la suscripcion: " + elemento["idMateria"] + " , " + elemento["idGrupo"] + "\n ");
         }
     }
 }
