@@ -1,16 +1,22 @@
 {
   "name": "Matricula Libre",
-  "version": "1.2.5",
+  "version": "1.2.6",
   "description": "Facilitar la matricula en el TEC",
   "permissions": ["storage", "activeTab", "scripting"],
-  "host_permissions": ["https://tec-appsext.itcr.ac.cr/*"],
+  "host_permissions": [
+    "https://tec-appsext.itcr.ac.cr/*",
+    "http://tec-appsext.itcr.ac.cr/*"
+  ],
   "manifest_version": 3,
   "background": {
     "service_worker": "background.js"
   },
   "content_scripts": [
     {
-      "matches": ["https://tec-appsext.itcr.ac.cr/Matricula/*"],
+      "matches": [
+        "https://tec-appsext.itcr.ac.cr/*",
+        "http://tec-appsext.itcr.ac.cr/*"
+      ],
       "js": ["contentScript.js"],
       "run_at": "document_idle"
     }
@@ -34,7 +40,10 @@
   "web_accessible_resources": [
     {
       "resources": ["script.js", "ReloadSingle.png", "ReloadGif.gif"],
-      "matches": ["https://tec-appsext.itcr.ac.cr/*"]
+      "matches": [
+        "https://tec-appsext.itcr.ac.cr/*",
+        "http://tec-appsext.itcr.ac.cr/*"
+      ]
     }
   ]
 }

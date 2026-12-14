@@ -12,6 +12,8 @@ https://developer.chrome.com/extensions
 
 ## Release History
 
+* 1.2.6
+    * Diagnostico: inyeccion inline + status detallado en el popup
 * 1.2.5
     * Inyecta script.js en MAIN world; URLs de iconos mas seguras
 * 1.2.4

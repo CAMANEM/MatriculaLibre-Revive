@@ -13,13 +13,20 @@ document.addEventListener('DOMContentLoaded', function () {
     status.textContent = 'Activando...';
     chrome.runtime.sendMessage({ txt: 'injectNow' }, function (response) {
       if (chrome.runtime.lastError) {
-        status.textContent = 'Error: ' + chrome.runtime.lastError.message;
+        status.textContent = 'Error runtime: ' + chrome.runtime.lastError.message;
         return;
       }
-      if (response && response.ok) {
-        status.textContent = 'Listo. Mira la consola azul abajo a la izquierda.';
+      if (!response) {
+        status.textContent = 'Sin respuesta del service worker. Mira Errors en chrome://extensions';
+        return;
+      }
+      if (response.ok) {
+        status.textContent = 'OK diag=' + response.diag +
+          ' files=' + response.files +
+          ' | URL=' + response.tabUrl;
       } else {
-        status.textContent = 'Fallo: ' + ((response && response.error) || 'desconocido');
+        status.textContent = 'Fallo: ' + (response.error || 'desconocido') +
+          ' | URL=' + (response.tabUrl || '');
       }
     });
   });
