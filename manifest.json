@@ -10,9 +10,13 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://tec-appsext.itcr.ac.cr/Matricula/frmMatricula.aspx"],
+      "matches": [
+        "https://tec-appsext.itcr.ac.cr/Matricula/frmMatricula.aspx",
+        "https://tec-appsext.itcr.ac.cr/Matricula/frmMatricula.aspx*"
+      ],
       "css": ["myStyles.css"],
-      "js": ["contentScript.js"]
+      "js": ["contentScript.js"],
+      "run_at": "document_idle"
     }
   ],
   "action": {
