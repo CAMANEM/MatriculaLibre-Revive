@@ -328,10 +328,14 @@ function estaSuscrito(idGrupo1, idMateria1){
 }
 
 // verifica si hay cupo en el objeto de informacion que contiene horarios y cupos
+// ConsultaHorarios ya viene por materia; se compara por IdGrupo (IdMateria es opcional en la fila)
 function hayCupo(informacion, grupo){
     for (let index = 0; index < informacion.length; index++) {
         let grupoInformacion = informacion[index];
-        if(grupoInformacion["IdGrupo"]==grupo["idGrupo"] && grupoInformacion["IdMateria"]==grupo["idMateria"]){
+        if(String(grupoInformacion["IdGrupo"])==String(grupo["idGrupo"])){
+            if(grupoInformacion["IdMateria"] != null && grupoInformacion["IdMateria"] != grupo["idMateria"]){
+                continue;
+            }
             if(grupoInformacion["CupoDisponible"] > 0){
                 return true;
             }
