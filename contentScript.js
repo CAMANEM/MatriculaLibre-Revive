@@ -27,7 +27,7 @@ console.log('%c moxdi.com', "color: white; background: rgb(30,87,153); backgroun
 // injectar scripts y html a la pagina
 var logBubble = document.createElement('div');
 logBubble.id = "consolaActividad";
-logBubble.style = "position: fixed; bottom: 0; left: 0; z-index: 2147483647; background: rgba(55, 93, 212, 0.62); border-radius: .4em; width: 500px; padding: 30px 20px; margin: 1em 1em; color: white; font-weight: bold; font-size: 130%; text-shadow: 0 -0.05em 0.1em rgba(0,0,0,.3); height: 80px; overflow: auto; ";
+logBubble.style = "position: fixed; bottom: 0; left: 0; z-index: 2147483647; background: rgba(55, 93, 212, 0.85); border-radius: .4em; width: 500px; padding: 30px 20px; margin: 1em 1em; color: white; font-weight: bold; font-size: 130%; text-shadow: 0 -0.05em 0.1em rgba(0,0,0,.3); height: 80px; overflow: auto; ";
 logBubble.textContent = "Consola de Actividad";
 
 var extensionId = document.createElement('div');
@@ -50,20 +50,25 @@ s.src = chrome.runtime.getURL('script.js');
 //     this.remove();
 // };
 // se agrega el caja de logs al body y lo demas al header
-function inyectarUI(){
+(function injectWhenReady(){
     if(!document.body){
-        setTimeout(inyectarUI, 50);
+        setTimeout(injectWhenReady, 50);
         return;
     }
-    if(document.getElementById("consolaActividad")){
-        return;
+    // reinyecta si falta (navegacion / dialogos)
+    if(!document.getElementById("consolaActividad")){
+        document.body.appendChild(logBubble);
     }
-    (document.body).appendChild(logBubble);
-    (document.body).appendChild(moxdibut);
-    (document.head || document.documentElement).appendChild(s);
-    (document.head || document.documentElement).appendChild(extensionId);
-}
-inyectarUI();
+    if(!document.getElementById("moxdiButt")){
+        document.body.appendChild(moxdibut);
+    }
+    if(!document.getElementById("extensionId")){
+        (document.head || document.documentElement).appendChild(extensionId);
+    }
+    if(!document.querySelector('script[src*="script.js"]')){
+        (document.head || document.documentElement).appendChild(s);
+    }
+})();
 
 console.log("content script ready");
 

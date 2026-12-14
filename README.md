@@ -12,6 +12,8 @@ https://developer.chrome.com/extensions
 
 ## Release History
 
+* 1.2.3
+    * Match mas amplio en /Matricula/* y consola siempre visible
 * 1.2.2
     * Migracion a Manifest V3 (Chrome deprecó Manifest V2)
 * 1.2.1
