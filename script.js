@@ -183,7 +183,7 @@ function agregarSuscripcion(idMateria1, idGrupo1){
         let elemento = suscripcion[index];
         if(elemento["idGrupo"]=== idGrupo1 && elemento["idMateria"]===idMateria1){ // se comparan los dos grupos
             document.getElementById("ReloadButton_" + idMateria1+"_"+idGrupo1).src = "chrome-extension://"+ document.getElementById("extensionId").textContent +"/ReloadSingle.png";
-            suscripcion.splice(index);
+            suscripcion.splice(index, 1);
             window.postMessage({"type": "FROM_PAGE","suscripciones": suscripcion},"*");
             return;
         }
