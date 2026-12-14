@@ -1,7 +1,29 @@
+// evita reinstalar intervalos si background reinyecta script.js
+if (window.__matriculaLibrePageLoaded) {
+    // already active
+} else {
+window.__matriculaLibrePageLoaded = true;
+
 // Array que contendra las materias y grupos que checkear en cada request
 var suscripcion = [];
 var extensionId = document.getElementById("extensionId");
 var consolaActividad = document.getElementById("consolaActividad");
+
+function assetUrl(kind) {
+    var el = document.getElementById("extensionId");
+    if (el) {
+        if (kind === "gif" && el.getAttribute("data-reload-gif")) {
+            return el.getAttribute("data-reload-gif");
+        }
+        if (kind === "single" && el.getAttribute("data-reload-single")) {
+            return el.getAttribute("data-reload-single");
+        }
+        if (el.textContent) {
+            return "chrome-extension://" + el.textContent + "/" + (kind === "gif" ? "ReloadGif.gif" : "ReloadSingle.png");
+        }
+    }
+    return kind === "gif" ? "images/refresh.png" : "images/refresh.png";
+}
 
 window.addEventListener("message", function(event) {
   // We only accept messages from ourselves
@@ -92,10 +114,10 @@ function CargaHorarios(idMateria, idGrupo, tipo) { //si es Tipo 1 es carga norma
                                         .append($("<td class='colHoEstado center'>").html(data[i].EstadoGrupo))
                                         .append($("<td class='colHoMatricular center'>").html('<img id="' + idMateria + "_" + data[i].IdGrupo + '" class="cBtnMat_' + idMateria + ' imgMatriculaGrupo cImgDesMatriculado"  src="images/notregistered.png"  title="Matricular">'))
                                     if (estaSuscrito(data[i].IdGrupo, idMateria)){
-                                        row.append($("<td class='suscribir center'>").html('<img id="ReloadButton_' + idMateria + '_' + data[i].IdGrupo + '"' + 'src="chrome-extension://'+ document.getElementById("extensionId").textContent +'/ReloadGif.gif "' + 'onClick="agregarSuscripcion('+ "'"+ idMateria +"','" + data[i].IdGrupo + "');" + '" >')); // se agrega la columna de suscripcion
+                                        row.append($("<td class='suscribir center'>").html('<img id="ReloadButton_' + idMateria + '_' + data[i].IdGrupo + '"' + 'src="'+ assetUrl("gif") +'"' + 'onClick="agregarSuscripcion('+ "'"+ idMateria +"','" + data[i].IdGrupo + "');" + '" >')); // se agrega la columna de suscripcion
                                     }
                                     else{
-                                        row.append($("<td class='suscribir center'>").html('<img id="ReloadButton_' + idMateria + '_' + data[i].IdGrupo + '"' + 'src="chrome-extension://'+ document.getElementById("extensionId").textContent +'/ReloadSingle.png "' + 'onClick="agregarSuscripcion('+ "'"+ idMateria +"','" + data[i].IdGrupo + "');" + '" >')); // se agrega la columna de suscripcion
+                                        row.append($("<td class='suscribir center'>").html('<img id="ReloadButton_' + idMateria + '_' + data[i].IdGrupo + '"' + 'src="'+ assetUrl("single") +'"' + 'onClick="agregarSuscripcion('+ "'"+ idMateria +"','" + data[i].IdGrupo + "');" + '" >')); // se agrega la columna de suscripcion
                                     }
                                     $('#bodyTableHorarios_' + idMateria).append(row);
                                     htmlHorarios = "", htmlProfesores = "";
@@ -182,14 +204,14 @@ function agregarSuscripcion(idMateria1, idGrupo1){
     for (let index = 0; index < suscripcion.length; index++) {
         let elemento = suscripcion[index];
         if(elemento["idGrupo"]=== idGrupo1 && elemento["idMateria"]===idMateria1){ // se comparan los dos grupos
-            document.getElementById("ReloadButton_" + idMateria1+"_"+idGrupo1).src = "chrome-extension://"+ document.getElementById("extensionId").textContent +"/ReloadSingle.png";
+            document.getElementById("ReloadButton_" + idMateria1+"_"+idGrupo1).src = assetUrl("single");
             suscripcion.splice(index, 1);
             window.postMessage({"type": "FROM_PAGE","suscripciones": suscripcion},"*");
             return;
         }
     }
     agregarLog("Se suscribio a la materia \n");
-    document.getElementById("ReloadButton_" + idMateria1+"_"+idGrupo1).src = "chrome-extension://"+ document.getElementById("extensionId").textContent +"/ReloadGif.gif";
+    document.getElementById("ReloadButton_" + idMateria1+"_"+idGrupo1).src = assetUrl("gif");
     suscripcion.push({"idMateria" : idMateria1, "idGrupo" : idGrupo1});
     window.postMessage({"type": "FROM_PAGE","suscripciones": suscripcion},"*");
     return;
@@ -261,7 +283,7 @@ function intentarMatricularSiHayCupo(informacion, elemento) {
     }
     var reloadBtn = document.getElementById("ReloadButton_" + elemento["idMateria"] + "_" + elemento["idGrupo"]);
     if (reloadBtn) {
-        reloadBtn.src = "chrome-extension://" + document.getElementById("extensionId").textContent + "/ReloadSingle.png";
+        reloadBtn.src = assetUrl("single");
     }
     window.postMessage({"type": "FROM_PAGE", "suscripciones": suscripcion}, "*");
     console.log("se matriculo la materia: " + elemento["idMateria"]);
@@ -397,3 +419,5 @@ setTimeout(() => {
     // agregarLog(JSON.stringify(objCita));
     // agregarLog(JSON.stringify(CargaHorarios("IC7900", 1, 2)));
 }, 3000);
+
+} // end __matriculaLibrePageLoaded guard

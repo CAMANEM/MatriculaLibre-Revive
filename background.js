@@ -8,9 +8,17 @@ function esUrlMatricula(url) {
 }
 
 function inyectarEnTab(tabId) {
+  // 1) content script: consola + extensionId en el DOM
+  // 2) script.js en MAIN world (sin <script src=chrome-extension://...>)
   return chrome.scripting.executeScript({
     target: { tabId: tabId },
     files: ["contentScript.js"]
+  }).then(function () {
+    return chrome.scripting.executeScript({
+      target: { tabId: tabId },
+      files: ["script.js"],
+      world: "MAIN"
+    });
   });
 }
 
@@ -31,10 +39,18 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
         sendResponse({ ok: false, error: "no tab" });
         return;
       }
-      inyectarEnTab(tabs[0].id).then(function () {
-        sendResponse({ ok: true });
+      var tab = tabs[0];
+      if (!esUrlMatricula(tab.url)) {
+        sendResponse({
+          ok: false,
+          error: "Abrí frmMatricula.aspx primero. URL actual: " + (tab.url || "(vacía)")
+        });
+        return;
+      }
+      inyectarEnTab(tab.id).then(function () {
+        sendResponse({ ok: true, tabUrl: tab.url });
       }).catch(function (err) {
-        sendResponse({ ok: false, error: String(err) });
+        sendResponse({ ok: false, error: String(err && err.message ? err.message : err) });
       });
     });
     return true;

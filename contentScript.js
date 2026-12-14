@@ -55,15 +55,17 @@ function asegurarUI(){
       document.body.appendChild(logBubble);
     }
 
-    if(!document.getElementById("extensionId")){
-      var extensionId = document.createElement('div');
+    var extensionId = document.getElementById("extensionId");
+    if(!extensionId){
+      extensionId = document.createElement('div');
       extensionId.id = "extensionId";
       extensionId.style = "display:none";
-      extensionId.textContent = chrome.runtime.id;
       (document.head || document.documentElement).appendChild(extensionId);
-    } else {
-      document.getElementById("extensionId").textContent = chrome.runtime.id;
     }
+    extensionId.textContent = chrome.runtime.id;
+    // URLs absolutas para iconos (evita armar mal chrome-extension://)
+    extensionId.setAttribute("data-reload-gif", chrome.runtime.getURL("ReloadGif.gif"));
+    extensionId.setAttribute("data-reload-single", chrome.runtime.getURL("ReloadSingle.png"));
 
     if(!document.getElementById("moxdiButt")){
       var moxdibut = document.createElement('a');
@@ -74,14 +76,7 @@ function asegurarUI(){
       document.body.appendChild(moxdibut);
     }
 
-    // injectar script de pagina si falta
-    var existing = document.querySelector('script[data-matricula-libre="1"]');
-    if(!existing){
-      var s = document.createElement('script');
-      s.src = chrome.runtime.getURL('script.js');
-      s.setAttribute("data-matricula-libre", "1");
-      (document.head || document.documentElement).appendChild(s);
-    }
+    // script.js lo inyecta background.js en world MAIN (evita chrome-extension:// en la pagina)
   }
   run();
 }
