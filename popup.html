@@ -7,7 +7,7 @@
         font-family: helvetica;
       }
 
-      a.button {
+      a.button, button.button {
         display: inline-block;
         padding: .5rem;
         font-size: 1rem;
@@ -19,16 +19,22 @@
         background-color: #1A1F1E;
         border: none;
         border-radius: 5px;
+        margin: 0.25rem 0.25rem 0.25rem 0;
       }
 
-      a.button:hover {background-color: #1a1f1ed6}
+      a.button:hover, button.button:hover {background-color: #1a1f1ed6}
 
-      a.button:active {
+      a.button:active, button.button:active {
         background-color: #1a1f1ed6;
         transform: translateY(4px);
       }
+
+      #status {
+        font-size: 0.9rem;
+        color: #333;
+        min-height: 1.2em;
+      }
     </style>
-    <script src="popup.js"></script>
   </head>
   <body>
     <div class="content">
@@ -42,6 +48,10 @@
         recordar dejar la pagina activa, ya que si no esta activa o abierta la extension no funcionara.
       </p>
       <p>
+        <button id="btnActivar" class="button" type="button">Activar en esta pestaña</button>
+      </p>
+      <p id="status"></p>
+      <p>
         Usar responsablemente. Esta extension es codigo libre, pueden hacer modificaciones si quieren.
       </p>
       <p>
@@ -50,5 +60,6 @@
       </p>
       <a href="https://www.moxdi.com" class="button">Visita Moxdi</a>
     </div>
+    <script src="popup.js"></script>
   </body>
 </html>

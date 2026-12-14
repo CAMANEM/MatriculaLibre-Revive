@@ -12,6 +12,8 @@ https://developer.chrome.com/extensions
 
 ## Release History
 
+* 1.2.4
+    * Inyeccion de respaldo + boton "Activar en esta pestaña" en el popup
 * 1.2.3
     * Match mas amplio en /Matricula/* y consola siempre visible
 * 1.2.2
