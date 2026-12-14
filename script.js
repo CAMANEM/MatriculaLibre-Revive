@@ -350,7 +350,11 @@ var intervaloPrincipal = window.setInterval(suscripcionActiva, 500);
 
 // funcion para mantener la sesion viva
 function heartBeat(){
-    var data = CargaHorarios("IC7900",1,2);
+    // usa una materia suscrita; si no hay, el polling ya no necesita este ping
+    if(!suscripcion || suscripcion.length === 0){
+        return;
+    }
+    var data = CargaHorarios(suscripcion[0].idMateria,1,2);
     if(data!=null){
         console.log("Heartbeat at: " + new Date().toLocaleTimeString());
     }
