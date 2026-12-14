@@ -216,32 +216,40 @@ console.log("felicidades tec, tratas de matar la innovacion al ofuscar el codigo
 // funcion que se llamara cada x segundos, la cual carga los cupos refrescados y verifica si hay cupos de las materias sucritas o no
 // y si hay se matricula
 function suscripcionActiva(){
+    if(!(new Date(objCita.FECHA.toLocaleString()) < Date.now())){
+        return;
+    }
+    // una sola ConsultaHorarios por materia si hay varios grupos suscritos
+    var cacheHorarios = {};
     for (let index = 0; index < suscripcion.length; index++) {
-        if(new Date(objCita.FECHA.toLocaleString()) < Date.now()){
-            let elemento = suscripcion[index];
-            let informacion = CargaHorarios(elemento["idMateria"], 1, 2);
+        let elemento = suscripcion[index];
+        let informacion = cacheHorarios[elemento["idMateria"]];
+        if(informacion === undefined){
+            informacion = CargaHorarios(elemento["idMateria"], 1, 2);
+            cacheHorarios[elemento["idMateria"]] = informacion;
             console.log("Se cargaron los cupos de " + elemento["idMateria"] + "- Funcion: suscripcionActiva");
             agregarLog("Se cargaron los cupos de " + elemento["idMateria"] + "- Funcion: suscripcionActiva ");
-            console.log("Hay cupo?: " + hayCupo(informacion.Horario,elemento));
-            if(hayCupo(informacion.Horario,elemento)){
-                console.log("Si hubo cupo en la suscripcion: " + elemento["idMateria"]);
-                agregarLog("Si hubo cupo en la suscripcion: " + elemento["idMateria"] + "\n ");
-                GeneraMatricula(elemento["idMateria"],elemento["idGrupo"]);
-                // elimina suscripcion
-                suscripcion.splice(index,1);
-                document.getElementById("ReloadButton_" + elemento["idMateria"]+"_"+elemento["idGrupo"]).src = "chrome-extension://"+ document.getElementById("extensionId").textContent +"/ReloadSingle.png";
-                window.postMessage({"type": "FROM_PAGE","suscripciones": suscripcion},"*");
-                console.log("se matriculo la materia: " + elemento["idMateria"]);
-                agregarLog("Se matriculo o se intento matricular la materia: " + elemento["idMateria"] + "\n ");
-            }
-            else {
-                console.log("no hubo cupo en la suscripcion: " + elemento["idMateria"] + " , " + elemento["idGrupo"]);
-                agregarLog("no hubo cupo en la suscripcion: " + elemento["idMateria"] + " , " + elemento["idGrupo"] + "\n ");
-            }
+        }
+        if(informacion == null || informacion.Horario == null){
+            continue;
+        }
+        console.log("Hay cupo?: " + hayCupo(informacion.Horario,elemento));
+        if(hayCupo(informacion.Horario,elemento)){
+            console.log("Si hubo cupo en la suscripcion: " + elemento["idMateria"]);
+            agregarLog("Si hubo cupo en la suscripcion: " + elemento["idMateria"] + "\n ");
+            GeneraMatricula(elemento["idMateria"],elemento["idGrupo"]);
+            // elimina suscripcion
+            suscripcion.splice(index,1);
+            index--;
+            document.getElementById("ReloadButton_" + elemento["idMateria"]+"_"+elemento["idGrupo"]).src = "chrome-extension://"+ document.getElementById("extensionId").textContent +"/ReloadSingle.png";
+            window.postMessage({"type": "FROM_PAGE","suscripciones": suscripcion},"*");
+            console.log("se matriculo la materia: " + elemento["idMateria"]);
+            agregarLog("Se matriculo o se intento matricular la materia: " + elemento["idMateria"] + "\n ");
         }
         else {
+            console.log("no hubo cupo en la suscripcion: " + elemento["idMateria"] + " , " + elemento["idGrupo"]);
+            agregarLog("no hubo cupo en la suscripcion: " + elemento["idMateria"] + " , " + elemento["idGrupo"] + "\n ");
         }
-
     }
 }
 
