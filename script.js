@@ -278,7 +278,7 @@ function hayCupo(informacion, grupo){
     }
 }
 
-var intervaloPrincipal = window.setInterval(suscripcionActiva, 1000);
+var intervaloPrincipal = window.setInterval(suscripcionActiva, 500);
 
 // funcion para mantener la sesion viva
 function heartBeat(){
